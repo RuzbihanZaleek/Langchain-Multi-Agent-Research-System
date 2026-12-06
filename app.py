@@ -27,30 +27,102 @@ if "research_result" not in st.session_state:
 # Header
 # -----------------------------
 
-st.title("🔬 AI Research Assistant")
-
 st.markdown(
-    "An AI-powered multi-agent system that searches, "
-    "reads, writes, and reviews research reports."
+    """
+    <div style="text-align:center; padding: 25px 0 15px 0;">
+        <h1 style="font-size: 38px; margin-bottom: 5px;">
+            🔬 AI Research Assistant
+        </h1>
+        <p style="font-size: 16px; color: #888;">
+            Explore any topic with AI-powered research agents.
+            Search, analyze, write and review — all in one place.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
 st.divider()
 
 
 # -----------------------------
-# User Input
+# Research Topic Input
 # -----------------------------
 
-topic = st.text_input(
-    "Enter your research topic",
-    placeholder="e.g. Latest developments in Generative AI"
+st.markdown("### 💡 What would you like to research?")
+
+# Suggested topics
+suggested_topics = [
+    "Latest developments in Generative AI",
+    "Future of Autonomous AI Agents",
+    "Advancements in Large Language Models",
+    "AI applications in healthcare"
+]
+
+if "topic" not in st.session_state:
+    st.session_state.topic = ""
+
+st.markdown(
+    """
+    <style>
+    div[data-testid="stTextArea"] textarea {
+        border-radius: 12px;
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    div.stButton > button[kind="primary"] {
+        border-radius: 10px;
+        height: 48px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
 )
 
-run_button = st.button(
-    "🚀 Run Research",
-    type="primary",
-    use_container_width=True
+topic = st.text_area(
+    "Research Topic",
+    value=st.session_state.topic,
+    placeholder=(
+        "Enter your research topic here...\n\n"
+        "Example: How are AI agents transforming software development?"
+    ),
+    height=110,
+    label_visibility="collapsed",
+    key="research_topic"
 )
+
+st.caption("Or try one of these suggested topics:")
+
+cols = st.columns(4)
+
+for i, suggestion in enumerate(suggested_topics):
+    with cols[i]:
+        if st.button(
+            suggestion,
+            key=f"suggestion_{i}",
+            use_container_width=True
+        ):
+            st.session_state.research_topic = suggestion
+            st.rerun()
+
+
+# -----------------------------
+# Run Research Button
+# -----------------------------
+
+st.write("")
+
+col1, col2, col3 = st.columns([1, 2, 1])
+
+with col2:
+    run_button = st.button(
+        "🚀  Start AI Research",
+        type="primary",
+        use_container_width=True
+    )
 
 
 # -----------------------------
