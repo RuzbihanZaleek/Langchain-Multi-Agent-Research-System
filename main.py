@@ -1,8 +1,5 @@
-from src.tools.tools import web_search, scrape_url
+from src.pipeline.pipeline import run_research_pipeline
 
-output = web_search.invoke("Latest news on AI Research")
-print(output)
+topic = "The impact of AI on the job market in 2026"
 
-
-result = scrape_url.invoke("https://nyvoraai.github.io/ai-news/ai-research-this-week.html")
-print(result)
+run_research_pipeline(topic)
